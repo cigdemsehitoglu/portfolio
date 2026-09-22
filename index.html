@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Portfolio | Web Developer</title>
+  <meta name="description" content="Personal portfolio website showcasing projects, skills and contact information.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Header / Navigation -->
+  <header class="header">
+    <div class="container">
+      <a href="#home" class="logo" aria-label="Go to homepage">MyPortfolio</a>
+      <nav class="nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <button class="menu-toggle" aria-label="Toggle mobile menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="container hero-content">
+      <img src="https://via.placeholder.com/180" alt="Portrait photo of the portfolio owner" class="hero-img" width="180" height="180">
+      <h1>Hello, I'm <span class="highlight">Alex Developer</span></h1>
+      <p class="hero-subtitle">Front-end Developer &amp; UI Enthusiast</p>
+      <p class="hero-text">I create clean, responsive and accessible websites using HTML, CSS and JavaScript.</p>
+      <a href="#projects" class="btn">View My Work</a>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="about">
+    <div class="container">
+      <h2>About Me</h2>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>I am a passionate web developer who loves turning ideas into beautiful and functional digital experiences. I focus on writing clean code, creating responsive layouts and ensuring accessibility for all users.</p>
+          <p>When I'm not coding, I enjoy learning new technologies, reading tech blogs and contributing to open-source projects.</p>
+        </div>
+        <div class="about-img-wrapper">
+          <img src="https://via.placeholder.com/320x240" alt="Workspace with laptop and code on screen" class="about-img" width="320" height="240">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="projects">
+    <div class="container">
+      <h2>My Projects</h2>
+      <div class="projects-grid">
+        <article class="project-card">
+          <img src="https://via.placeholder.com/400x220" alt="Screenshot of a library management system web app" width="400" height="220">
+          <h3>Library Management System</h3>
+          <p>A full-featured library app with search, borrowing limits and checkout tracking built with vanilla JavaScript.</p>
+          <a href="#" class="btn btn-small" aria-label="View Library Management System project">View Project</a>
+        </article>
+        <article class="project-card">
+          <img src="https://via.placeholder.com/400x220" alt="Screenshot of a responsive personal blog website" width="400" height="220">
+          <h3>Personal Blog</h3>
+          <p>A clean, responsive blog layout with dark mode toggle and filtering features.</p>
+          <a href="#" class="btn btn-small" aria-label="View Personal Blog project">View Project</a>
+        </article>
+        <article class="project-card">
+          <img src="https://via.placeholder.com/400x220" alt="Screenshot of a task tracker application interface" width="400" height="220">
+          <h3>Task Tracker</h3>
+          <p>Interactive to-do application with local storage, drag-and-drop and progress tracking.</p>
+          <a href="#" class="btn btn-small" aria-label="View Task Tracker project">View Project</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" class="skills">
+    <div class="container">
+      <h2>Skills</h2>
+      <ul class="skills-list">
+        <li class="skill-item">HTML5</li>
+        <li class="skill-item">CSS3</li>
+        <li class="skill-item">JavaScript</li>
+        <li class="skill-item">Responsive Design</li>
+        <li class="skill-item">Accessibility</li>
+        <li class="skill-item">Git &amp; GitHub</li>
+        <li class="skill-item">UI / UX Basics</li>
+        <li class="skill-item">Problem Solving</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact">
+    <div class="container">
+      <h2>Contact Me</h2>
+      <p>Have a question or want to work together? Send me a message!</p>
+      <form id="contact-form" class="contact-form" novalidate>
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" required placeholder="Your name" aria-required="true">
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required placeholder="your.email@example.com" aria-required="true">
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" required placeholder="Write your message here..." aria-required="true"></textarea>
+        </div>
+        <button type="submit" class="btn">Send Message</button>
+      </form>
+      <p id="form-feedback" class="form-feedback" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 Alex Developer. All rights reserved.</p>
+      <p>Built with HTML, CSS &amp; JavaScript</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
