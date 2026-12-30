@@ -1,12 +1,10 @@
-# Ayşe Çiğdem Şehitoğlu — Portfolio Website
+# Ayşe Çiğdem Şehitoğlu — Data Engineering Portfolio
 
-A responsive, dependency-light personal portfolio focused on data engineering and analytics engineering.
+A responsive portfolio showcasing selected work in data engineering, analytics engineering, data quality, and cloud data platforms.
 
-## Preview locally
+**Live website:** [cigdemsehitoglu.github.io/portfolio](https://cigdemsehitoglu.github.io/portfolio/)
 
-Open `index.html` in a browser. The website uses plain HTML, CSS, and JavaScript. Google Fonts are optional; system font fallbacks are defined in `styles.css`.
-
-## Featured repositories
+## Featured projects
 
 - [NYC Urban Mobility & City Services Intelligence](https://github.com/cigdemsehitoglu/NYC-Urban-Mobility-and-City-Services-Intelligence)
 - [FDA Pharmaceutical Approval Intelligence](https://github.com/cigdemsehitoglu/FDA-Pharmaceutical-Approval-Intelligence)
@@ -14,19 +12,23 @@ Open `index.html` in a browser. The website uses plain HTML, CSS, and JavaScript
 - [FDA Drug Shortage Intelligence](https://github.com/cigdemsehitoglu/FDA-Drug-Shortage-Intelligence)
 - [DataFlow Core](https://github.com/cigdemsehitoglu/dataflow-core)
 
-Project descriptions are intentionally scoped to the public repository documentation. DataFlow Core is explicitly labelled Alpha; PharmacyOS describes synthetic operational demonstration data and documented quality limitations in its own repository.
+Project descriptions are intentionally limited to what is documented in the corresponding repositories. DataFlow Core is labelled **Alpha**. PharmacyOS uses synthetic operational demonstration data; its repository documents the relevant scope and limitations.
 
-## Before publishing
+## Website implementation
 
-1. Verify the displayed name and preferred professional title.
-2. Add education and certification details only after confirming institution, qualification/certificate name, issuer, and dates.
-3. Add a professional email or LinkedIn URL only when the owner wants it public. This version does not include a fake contact form; the old form only displayed a success message and did not deliver messages.
-4. Replace the root README in the `portfolio` repository with this README.
-5. Confirm all selected repository links and project status descriptions.
-
-## Files
-
-- `index.html` — page structure and portfolio content
+- `index.html` — semantic page structure and portfolio content
 - `styles.css` — responsive visual system and layout
 - `script.js` — accessible mobile navigation
-- `PUBLISHING_CHECKLIST.md` — final account and content checks
+- `PUBLISHING_CHECKLIST.md` — publication record and maintenance checklist
+
+The site uses plain HTML, CSS, and JavaScript. To preview it locally, open `index.html` in a browser.
+
+## Publication
+
+- Source repository: [cigdemsehitoglu/portfolio](https://github.com/cigdemsehitoglu/portfolio)
+- Publishing source: `main` branch, repository root
+- Hosting: GitHub Pages
+- Transport security: HTTPS on the default GitHub Pages domain
+- Initial portfolio refresh: [Pull request #1](https://github.com/cigdemsehitoglu/portfolio/pull/1) (merged)
+
+Education, certifications, resume details, and direct contact information are omitted unless and until exact details are confirmed and approved for public display.
