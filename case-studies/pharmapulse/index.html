@@ -97,7 +97,7 @@
         <p class="eyebrow">PUBLIC CASE STUDY / PHARMACEUTICAL DATA ENGINEERING</p>
         <span class="case-status"><i aria-hidden="true"></i> IN PROGRESS — REVIEW REQUIRED · RELEASE HOLD</span>
         <h1 style="margin-top:22px">PharmaPulse: a bounded <span>FDA Drugs@FDA data engineering pilot.</span></h1>
-        <p class="case-lede">A bounded FDA relational data-engineering pilot covering source inventory, a reconciled Silver candidate, EDA, and a source-aligned typed Gold candidate. Final promotion remains blocked by human key/relationship decisions, a source-repair review, and replay evidence. The implementation repository and datasets remain private.</p>
+        <p class="case-lede">A bounded FDA relational data-engineering pilot covering source inventory, a reconciled Silver candidate, EDA, and a source-aligned typed Gold candidate. Final promotion remains blocked by PK/FK and source-header owner decisions, the unresolved two-row run delta, and controlled replay evidence. The implementation repository and datasets remain private.</p>
         <div class="case-meta">
           <span>Evidence snapshot: 30 Dec 2026</span>
           <span>Archived source: 22 Dec 2026</span>
@@ -120,7 +120,7 @@
           <article class="metric-card"><span class="metric-value">973,780</span><span class="metric-label">Gold candidate rows</span><span class="metric-note">12 tables · reconciled</span></article>
           <article class="metric-card"><span class="metric-value">0</span><span class="metric-label">Schema / type-cast failures</span><span class="metric-note">Gold candidate manifest</span></article>
         </div>
-        <div class="case-callout"><strong>Important interpretation:</strong> the latest parser manifest reports 973,780 source records, 973,780 accepted, zero quarantined, and one declared structural repair. An earlier parser run reported 973,782 accepted rows; the two-row difference between runs still needs an explicit reconciliation. The ApplicationDocs repair is technically reconciled but awaits owner review. Zero quarantined rows do not prove real-source quarantine handling.</div>
+        <div class="case-callout"><strong>Important interpretation:</strong> the latest parser manifest reports 973,780 source records, 973,780 accepted, zero quarantined, and one declared structural repair. An earlier parser run reported 973,782 accepted rows; the two-row difference between runs still needs an explicit reconciliation. The one ApplicationDocs repair has technical source-to-Silver parity and a recorded owner approval limited to that exact repair. Zero quarantined rows do not prove real-source quarantine handling.</div>
       </div>
     </section>
 
@@ -164,13 +164,13 @@
         <div class="case-heading">
           <p class="eyebrow">OPEN REVIEW GATES</p>
           <h2>Technical results are not owner sign-off.</h2>
-          <p>These are material blockers, not cosmetic documentation tasks. No candidate key, relationship, or source repair is presented as approved.</p>
+          <p>These are material blockers, not cosmetic documentation tasks. No candidate key, relationship, or generalized repair rule is presented as approved; the single ApplicationDocs repair approval is explicitly scoped.</p>
         </div>
         <div class="review-table-wrap">
           <table class="review-table">
             <thead><tr><th>Area</th><th>Evidence available</th><th>Current decision</th></tr></thead>
             <tbody>
-              <tr><td>ApplicationDocs repair</td><td>One declared repair removed an empty field from a nine-field record to match the FDA eight-field definition. The 81,916-row table has exact source-to-Silver multiset parity after repair.</td><td>Technical PASS; owner pending</td></tr>
+              <tr><td>ApplicationDocs repair</td><td>One declared repair removed an empty field from a nine-field record to match the FDA eight-field definition. The 81,916-row table has exact source-to-Silver multiset parity after repair.</td><td>Owner APPROVED — one exact repair only</td></tr>
               <tr><td>Primary-key candidates</td><td>16 candidates tested; 13 are technically unique without nulls and three fail. Minimal-key follow-ups remain for SubmissionPropertyType and TE; some alternatives are wider than necessary.</td><td>All owner decisions pending</td></tr>
               <tr><td>Foreign-key relationships</td><td>13 candidates: three technically clean, nine have orphan rows, and FK09 has 307 blank values against an FDA NOT NULL definition. All owner decisions remain pending.</td><td>Do not enforce pending review</td></tr>
               <tr><td>Source headers</td><td>Two reordered headers have field-set and source-to-Silver row-parity evidence; source header decisions remain pending. Archive table alias also needs explicit documentation against the FDA ERD label.</td><td>Owner review pending</td></tr>
@@ -210,7 +210,7 @@
         </div>
         <div class="boundary-grid">
           <article class="boundary-card"><h3>Implemented and evidenced</h3><p>A bounded 12-table FDA archive inventory and parser run; a 12-table, 973,780-row Silver candidate; EDA across 56 columns; and a source-aligned typed Gold candidate with row reconciliation, zero cast failures and zero schema mismatches.</p></article>
-          <article class="boundary-card"><h3>Pending before acceptance</h3><p>Owner approval of the ApplicationDocs repair and source headers; PK minimal-key and FK exception decisions; explanation of the two-row delta between parser runs; an actual controlled FDA-source replay; source-governance review; and final release acceptance.</p></article>
+          <article class="boundary-card"><h3>Pending before acceptance</h3><p>PK minimal-key and FK exception decisions; source-header owner decisions; explanation of the two-row delta between parser runs; an actual controlled FDA-source replay; source-governance review; and final release acceptance. The single ApplicationDocs repair has a recorded, narrowly scoped owner approval.</p></article>
           <article class="boundary-card"><h3>Not delivered in this pilot</h3><p>A final approved Gold release or denormalized business marts, a production ingestion service, proven real-source quarantine, proven production ETL replay/idempotency, forecasting, BOM/material planning, supplier-risk engines, or SAP/ERP integration.</p></article>
           <article class="boundary-card"><h3>Not claimed</h3><p>No GxP, 21 CFR Part 11, GDPR, KVKK, HIPAA, or other regulatory certification or validated-compliance status is claimed. No company, patient, clinical, or confidential supplier data is included here.</p></article>
         </div>
