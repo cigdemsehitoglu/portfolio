@@ -97,12 +97,12 @@
         <p class="eyebrow">PUBLIC CASE STUDY / PHARMACEUTICAL DATA ENGINEERING</p>
         <span class="case-status"><i aria-hidden="true"></i> IN PROGRESS — REVIEW REQUIRED · RELEASE HOLD</span>
         <h1 style="margin-top:22px">PharmaPulse: a bounded <span>FDA Drugs@FDA data engineering pilot.</span></h1>
-        <p class="case-lede">A source-to-Silver-candidate pilot focused on relational ingestion, row-count reconciliation, data-quality controls, and explicit human-review gates. The engineering repository and working data remain private; this page shares a sanitized account of the work and its limitations.</p>
+        <p class="case-lede">A bounded FDA relational data-engineering pilot covering source inventory, a reconciled Silver candidate, EDA, and a source-aligned typed Gold candidate. Final promotion remains blocked by human key/relationship decisions, a source-repair review, and replay evidence. The implementation repository and datasets remain private.</p>
         <div class="case-meta">
           <span>Evidence snapshot: 30 Dec 2026</span>
-          <span>Source release: 22 Dec 2026</span>
-          <span>12 relational tables</span>
-          <span>Python · Parquet · Soda Core</span>
+          <span>Archived source: 22 Dec 2026</span>
+          <span>FDA page updated: 29 Dec 2026</span>
+          <span>12 tables · 973,780 rows</span>
         </div>
       </div>
     </section>
@@ -112,15 +112,15 @@
         <div class="case-heading">
           <p class="eyebrow">PILOT AT A GLANCE</p>
           <h2>Measured processing results — not a production-readiness claim.</h2>
-          <p>The values below describe one recorded FDA relational archive run. They should not be interpreted as ongoing service throughput, a production SLA, or final business acceptance.</p>
+          <p>The values below describe the latest reviewed parser, EDA, and Gold-candidate artifacts tied to the selected archived input. They are not ongoing service throughput, a production SLA, or final business acceptance.</p>
         </div>
         <div class="metric-grid">
-          <article class="metric-card"><span class="metric-value">12</span><span class="metric-label">Relational source tables</span><span class="metric-note">In the selected FDA archive</span></article>
-          <article class="metric-card"><span class="metric-value">973,782</span><span class="metric-label">Source rows processed</span><span class="metric-note">Recorded parser run</span></article>
-          <article class="metric-card"><span class="metric-value">973,782</span><span class="metric-label">Rows accepted by parser</span><span class="metric-note">Reconciliation reported true</span></article>
-          <article class="metric-card"><span class="metric-value">0</span><span class="metric-label">Rows quarantined</span><span class="metric-note">No real-source quarantine cases in this run</span></article>
+          <article class="metric-card"><span class="metric-value">12</span><span class="metric-label">Relational source tables</span><span class="metric-note">Latest corrected parser run</span></article>
+          <article class="metric-card"><span class="metric-value">973,780</span><span class="metric-label">Silver candidate rows</span><span class="metric-note">Latest run manifest</span></article>
+          <article class="metric-card"><span class="metric-value">973,780</span><span class="metric-label">Gold candidate rows</span><span class="metric-note">12 tables · reconciled</span></article>
+          <article class="metric-card"><span class="metric-value">0</span><span class="metric-label">Schema / type-cast failures</span><span class="metric-note">Gold candidate manifest</span></article>
         </div>
-        <div class="case-callout"><strong>Important interpretation:</strong> one structurally irregular ApplicationDocs record was repaired by the parser and is still awaiting qualified human review. The zero-quarantine result does not prove production quarantine handling.</div>
+        <div class="case-callout"><strong>Important interpretation:</strong> the latest parser manifest reports 973,780 source records, 973,780 accepted, zero quarantined, and one declared structural repair. An earlier parser run reported 973,782 accepted rows; the two-row difference between runs still needs an explicit reconciliation. The ApplicationDocs repair is technically reconciled but awaits owner review. Zero quarantined rows do not prove real-source quarantine handling.</div>
       </div>
     </section>
 
@@ -129,14 +129,14 @@
         <div class="case-heading">
           <p class="eyebrow">DATA FLOW / PILOT ARCHITECTURE</p>
           <h2>Preserve source evidence, validate transformations, hold promotion for review.</h2>
-          <p>The pilot produced a reconciled Silver candidate. It did not produce approved Gold facts or business marts.</p>
+          <p>The pilot produced a reconciled Silver candidate and a source-aligned typed Gold candidate. The Gold candidate is not a final release or a denormalized business mart.</p>
         </div>
         <div class="flow-grid" aria-label="Pilot data flow">
           <article class="flow-step"><b>01 / SOURCE</b><h3>FDA relational archive</h3><p>Official 12-table tab-delimited package; archive identity and checksum recorded.</p></article>
           <article class="flow-step"><b>02 / INVENTORY</b><h3>Inspect and fingerprint</h3><p>Archive members, source provenance, table structure, and processing run metadata.</p></article>
-          <article class="flow-step"><b>03 / PARSE</b><h3>CSV to Parquet</h3><p>Typed table parsing, accepted-row accounting, and an explicitly recorded repair candidate.</p></article>
-          <article class="flow-step"><b>04 / VALIDATE</b><h3>Quality and reconciliation</h3><p>Row-count reconciliation, table profiling, generated contracts, and synthetic controls.</p></article>
-          <article class="flow-step"><b>05 / PROMOTION GATE</b><h3>Silver candidate held</h3><p>Human repair review, PK/FK dispositions, replay evidence, and final acceptance remain required.</p></article>
+          <article class="flow-step"><b>03 / PARSE</b><h3>Silver candidate</h3><p>Twelve tabular inputs parsed to Parquet with accepted-row accounting and one audited structural repair.</p></article>
+          <article class="flow-step"><b>04 / MODEL</b><h3>EDA and typed Gold candidate</h3><p>Schema profiling, source-aligned typing, row reconciliation, and retained raw values alongside selected casts.</p></article>
+          <article class="flow-step"><b>05 / PROMOTION GATE</b><h3>Final release blocked</h3><p>Owner repair, PK/FK, source-header, and controlled replay decisions remain open.</p></article>
         </div>
       </div>
     </section>
@@ -149,11 +149,11 @@
           <p>Each result has a defined scope. Automated checks and technical profiling do not replace data-owner or business approval.</p>
         </div>
         <div class="evidence-grid">
-          <article class="evidence-card"><h3>Source inventory and parsing</h3><p>All 12 archive tables were inventoried and parsed in the recorded run. The report records 973,782 source rows, 973,782 accepted rows, zero quarantined rows, and successful row-count reconciliation.</p><span class="evidence-state">Executed — scoped to this archive</span></article>
-          <article class="evidence-card"><h3>EDA and schema profiling</h3><p>The closeout summary records profiling for 12 tables and zero schema failures. Detailed artifact-to-acceptance linkage and semantic review remain open.</p><span class="evidence-state">Summary reported — review open</span></article>
-          <article class="evidence-card"><h3>Data-quality contracts</h3><p>Twelve generated Soda Core v4 contracts passed their API verification. This result applies only to those generated contracts and does not constitute overall pilot acceptance.</p><span class="evidence-state">12 / 12 API checks — scoped</span></article>
-          <article class="evidence-card"><h3>Synthetic quality controls</h3><p>The closeout report records 8 of 8 synthetic checks passed. Synthetic fixtures are useful for testing rules, but they do not demonstrate real FDA-source error quarantine.</p><span class="evidence-state">8 / 8 synthetic checks</span></article>
-          <article class="evidence-card"><h3>Artifact integrity</h3><p>The final report records 18 of 18 reported artifact hashes and sizes matching their manifest. This verifies the reported artifact set, not every project deliverable.</p><span class="evidence-state">18 / 18 reported artifacts</span></article>
+          <article class="evidence-card"><h3>Source inventory and parsing</h3><p>The latest corrected run manifest records 12 tables, 973,780 source records, 973,780 accepted records, zero quarantined records, one declared row repair, and global reconciliation. The earlier 973,782-row run remains a separate historical result; its two-row delta is not yet explained.</p><span class="evidence-state">Executed — count delta open</span></article>
+          <article class="evidence-card"><h3>EDA and schema profiling</h3><p>The EDA artifact profiles 12 tables, 973,780 rows and 56 columns, with zero schema mismatches. Key and relationship findings remain technical evidence, not business approval.</p><span class="evidence-state">12 / 12 tables profiled</span></article>
+          <article class="evidence-card"><h3>Typed Gold candidate</h3><p>The Gold build manifest records 12 tables and 973,780 rows, complete table-level row reconciliation, zero type-cast failures, and zero schema mismatches. Joins and physical PK/FK constraints were not applied; final promotion remains blocked.</p><span class="evidence-state">Candidate only — not final release</span></article>
+          <article class="evidence-card"><h3>Source header and row parity</h3><p>Two tables with reordered source headers were validated against the FDA field definitions. Both source-to-Silver multiset comparisons reported zero source-only and zero Silver-only rows; owner header dispositions remain pending.</p><span class="evidence-state">2 / 2 technical parity checks</span></article>
+          <article class="evidence-card"><h3>Soda and synthetic controls</h3><p>Twelve generated Soda Core v4 contracts passed their API verification, and the recorded synthetic quality suite reports 8 of 8 checks passed. These scoped tests do not prove source-owner approval, production quarantine, or real-input replay safety.</p><span class="evidence-state">Scoped automated checks</span></article>
           <article class="evidence-card"><h3>Performance measurements</h3><p>Measurements were recorded across the 12 FDA Parquet tables. No throughput or latency figure is published here because the acceptance review has not closed the benchmark interpretation.</p><span class="evidence-state">Measured — interpretation open</span></article>
         </div>
       </div>
@@ -170,12 +170,13 @@
           <table class="review-table">
             <thead><tr><th>Area</th><th>Evidence available</th><th>Current decision</th></tr></thead>
             <tbody>
-              <tr><td>ApplicationDocs repair</td><td>One empty-field structural anomaly was recorded; source values were preserved.</td><td>Human review pending</td></tr>
-              <tr><td>Primary-key candidates</td><td>16 candidates evaluated; five are reported as requiring further review.</td><td>Owner disposition pending</td></tr>
-              <tr><td>Foreign-key relationships</td><td>13 relationships evaluated. Summary documents conflict on whether 10 or 11 remain under review.</td><td>Count reconciliation pending</td></tr>
-              <tr><td>Real-source quarantine</td><td>The recorded FDA parser run quarantined zero rows; synthetic fixtures cover injected errors.</td><td>Production behavior unproven</td></tr>
-              <tr><td>Real ETL replay</td><td>Deterministic synthetic replay is not a replay of the actual FDA input pipeline.</td><td>Controlled replay not evidenced</td></tr>
-              <tr><td>Gold promotion and release</td><td>No approved Gold marts or final Phase 1 acceptance decision.</td><td>Release HOLD</td></tr>
+              <tr><td>ApplicationDocs repair</td><td>One empty field at position 8 was removed from the nine-field record. Physical line 78,667 / logical record 78,666; 81,916 source and Silver rows with zero multiset differences.</td><td>Technical PASS; owner pending</td></tr>
+              <tr><td>Primary-key candidates</td><td>16 candidates tested; 13 are technically unique without nulls and three fail. Minimal-key follow-ups remain for SubmissionPropertyType and TE; some alternatives are wider than necessary.</td><td>All owner decisions pending</td></tr>
+              <tr><td>Foreign-key relationships</td><td>13 candidates: three technically clean, nine have orphan rows, and FK09 has 307 blank values against an FDA NOT NULL definition. All owner decisions remain pending.</td><td>Do not enforce pending review</td></tr>
+              <tr><td>Source headers</td><td>Two reordered headers have field-set and source-to-Silver row-parity evidence; source header decisions remain pending. Archive table alias also needs explicit documentation against the FDA ERD label.</td><td>Owner review pending</td></tr>
+              <tr><td>Run row-count delta</td><td>An earlier parser run reported 973,782 rows; the later corrected run and Gold candidate report 973,780 for the same archived source checksum.</td><td>Two-row delta unexplained</td></tr>
+              <tr><td>Real-source quarantine and replay</td><td>The FDA run quarantined zero rows. The existing replay pilot is synthetic-only and explicitly does not prove production parser replay safety.</td><td>Actual rerun not evidenced</td></tr>
+              <tr><td>Gold release</td><td>A 12-table typed Gold candidate exists with 973,780 rows, zero cast failures and zero schema mismatches. The release gate says BLOCKED_REVIEW_REQUIRED; it is not final Gold.</td><td>Final release blocked</td></tr>
             </tbody>
           </table>
         </div>
@@ -194,10 +195,9 @@
         </ul>
         <div class="source-box">
           <strong>Source and reproducibility reference</strong><br>
-          Source: <a href="https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files" target="_blank" rel="noopener noreferrer">FDA Drugs@FDA Data Files</a> · selected archive: <code>datdaf20261222.zip</code> · recorded parser run: <code>20261228T071803456Z</code>.<br>
+          Source: <a href="https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files" target="_blank" rel="noopener noreferrer">FDA Drugs@FDA Data Files</a> · selected archived snapshot: <code>datdaf20261222.zip</code> · latest parser run: <code>20261228T194512890Z</code> · EDA: <code>20261229T141921353713Z</code> · Gold candidate: <code>20261229T141924501012Z</code>.<br>
           Archive SHA-256: <code>f96ca64661edb19972a4f521977d36abd20a652e1169dbcc45ee37b4019c1b53</code>.<br>
-          The FDA's published ApplicationDocs definition contains eight fields; the repair candidate remains under human review against the official release definition.
-        </div>
+          The FDA page currently reports data last updated <strong>29 Dec 2026</strong>; this case study deliberately describes the archived 22 Dec snapshot, not the newest FDA download. FDA's linked data definitions and ERD are dated <strong>10 Jan 2025</strong>.</div>
       </div>
     </section>
 
@@ -209,9 +209,9 @@
           <p>This case study is deliberately narrower than the long-term PharmaPulse product vision.</p>
         </div>
         <div class="boundary-grid">
-          <article class="boundary-card"><h3>Implemented and evidenced</h3><p>A bounded FDA archive inventory and parser run; a reconciled Silver candidate; recorded quality-contract checks, EDA summaries, synthetic checks, and artifact-integrity results.</p></article>
-          <article class="boundary-card"><h3>Pending before acceptance</h3><p>Qualified human repair review, row-level PK/FK decisions and count reconciliation, detailed evidence mapping, source-governance approval, controlled real-source replay, and final owner acceptance.</p></article>
-          <article class="boundary-card"><h3>Not delivered in this pilot</h3><p>Approved Gold marts, a production ingestion service, a complete production Bronze/Silver/Gold platform, real-source quarantine proof, production replay/idempotency proof, forecasting, BOM/material planning, supplier-risk engines, or SAP/ERP integration.</p></article>
+          <article class="boundary-card"><h3>Implemented and evidenced</h3><p>A bounded 12-table FDA archive inventory and parser run; a 12-table, 973,780-row Silver candidate; EDA across 56 columns; and a source-aligned typed Gold candidate with row reconciliation, zero cast failures and zero schema mismatches.</p></article>
+          <article class="boundary-card"><h3>Pending before acceptance</h3><p>Owner approval of the ApplicationDocs repair and source headers; PK minimal-key and FK exception decisions; explanation of the two-row delta between parser runs; an actual controlled FDA-source replay; source-governance review; and final release acceptance.</p></article>
+          <article class="boundary-card"><h3>Not delivered in this pilot</h3><p>A final approved Gold release or denormalized business marts, a production ingestion service, proven real-source quarantine, proven production ETL replay/idempotency, forecasting, BOM/material planning, supplier-risk engines, or SAP/ERP integration.</p></article>
           <article class="boundary-card"><h3>Not claimed</h3><p>No GxP, 21 CFR Part 11, GDPR, KVKK, HIPAA, or other regulatory certification or validated-compliance status is claimed. No company, patient, clinical, or confidential supplier data is included here.</p></article>
         </div>
         <div class="source-box">
