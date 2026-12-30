@@ -1,44 +1,37 @@
-# Publishing checklist
+# Portfolio Publication Record and Maintenance Checklist
 
-## Verified content included
+## Current publication state
 
-- Replaced the generic web-developer positioning with a Data Engineer / Analytics Engineering profile.
-- Removed the example identity `Alex Developer`, placeholder photography, fictional library/blog/task projects, and `href="#"` project links.
-- Linked five real public repositories owned by `cigdemsehitoglu`.
-- Described DataFlow Core as Alpha and kept project claims within the repository documentation.
-- Removed the non-functional contact form. It previously showed a successful submission message without sending or storing a message.
-- Added responsive navigation, keyboard dismissal, a skip link, visible focus states, and reduced-motion support.
-- Verified the GitHub connection against the intended `cigdemsehitoglu` account and confirmed admin/push access to `cigdemsehitoglu/portfolio`.
+- [x] Portfolio refresh merged into `main` through [Pull request #1](https://github.com/cigdemsehitoglu/portfolio/pull/1).
+- [x] GitHub Pages configured to publish from `main` and the repository root.
+- [x] GitHub Pages reports the site as live: [https://cigdemsehitoglu.github.io/portfolio/](https://cigdemsehitoglu.github.io/portfolio/).
+- [x] HTTPS is enforced for the default `github.io` domain.
+- [x] The temporary feature branch was deleted after the merge; the merged pull request remains in the repository history.
 
-## Owner details still required
+## Content and implementation included
 
-Do not invent these details. Add them before publishing if the owner wants them displayed:
+- [x] Replaced the generic web-developer template with a Data Engineer / Analytics Engineering portfolio.
+- [x] Removed the example identity, placeholder photography, fictional sample projects, and dead placeholder links.
+- [x] Added links to five existing public project repositories.
+- [x] Kept project descriptions within the evidence and status documented by their repositories.
+- [x] Labelled DataFlow Core as Alpha.
+- [x] Removed the non-functional contact form rather than implying that messages are delivered.
+- [x] Added responsive navigation, keyboard dismissal, a skip link, visible focus states, and reduced-motion support.
+- [x] Kept education, certifications, personal contact details, and profile imagery out until exact details are confirmed and approved.
 
-- Education: institution, degree/program, field, and dates.
-- Certifications: exact certificate title, issuing organization, award date, and credential URL (where available).
-- Contact: public professional email and/or LinkedIn URL.
-- Profile photo: an owner-approved image, if desired.
-- Resume/CV: a reviewed, public PDF link, if desired.
+## Optional future improvements
 
-## Repository cleanup review
+Only add these items when the owner supplies or approves the exact public information:
 
-The following four previously empty repositories have now been confirmed private. Keep them private; do not delete them as part of this portfolio update:
+- [ ] Education details, including institution, qualification, field, and dates.
+- [ ] Exact certification titles, issuers, award dates, and credential links.
+- [ ] Professional email address and/or LinkedIn URL.
+- [ ] Approved profile photograph.
+- [ ] Reviewed public resume/CV link.
 
-- `project2`
-- `newproject`
-- `Boston-Housing-Data-Analysis-Statistics-for-Data-Science-with-Python`
-- `Boston-Housing-Data-Analysis---Statistics-for-Data-Science-with-Python`
+## Ongoing maintenance
 
-Other small training/sample repositories may be reviewed separately:
-
-- `datasciencecoursera` (a minimal `HelloWorld.md` file)
-- `simple-interest-calculator`
-- `github-final-project`
-
-Keep the non-empty `Boston-Housing-Statistics-Final-Project` as the single Boston Housing statistics project unless the owner identifies a reason to retain other copies. Preserve repository history and unique files; archiving is safer than deletion for obsolete but historically meaningful work.
-
-## Publication notes
-
-- Changes are prepared for a dedicated review branch and Pull Request; the default branch is not edited directly.
-- The website does not include a fake contact form or unverified education/certification details.
-- Check repository links and project descriptions before merging.
+- [ ] Recheck project links and project status descriptions after material repository changes.
+- [ ] Review the live site after changes to the `main` branch.
+- [ ] Keep secrets, private/company data, patient data, and non-public source datasets out of this public repository.
+- [ ] Preserve pull request and commit history; do not delete project repositories merely to simplify the portfolio.
