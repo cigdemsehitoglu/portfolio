@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a2b">
+  <meta name="description" content="A public, sanitized case study of a bounded FDA Drugs@FDA relational data engineering and quality pilot.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="PharmaPulse — FDA Data Engineering Pilot | Ayşe Çiğdem Şehitoğlu">
+  <meta property="og:description" content="An evidence-led case study covering ingestion, reconciliation, data quality, human review gates, and what remains unproven.">
+  <title>PharmaPulse — FDA Data Engineering Pilot | Ayşe Çiğdem Şehitoğlu</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <style>
+    .case-hero { padding: 84px 0 76px; }
+    .case-hero h1 { max-width: 900px; margin: 0; font-size: clamp(2.4rem, 5vw, 4.35rem); line-height: 1.06; letter-spacing: -.05em; }
+    .case-hero h1 span { color: var(--cyan); }
+    .case-lede { max-width: 820px; color: #c0ccda; font-size: 1.08rem; margin: 24px 0 26px; }
+    .case-meta { display: flex; flex-wrap: wrap; gap: 9px; }
+    .case-meta span { border: 1px solid var(--line); border-radius: 999px; padding: 6px 11px; color: #c5d3e3; font-size: .76rem; }
+    .case-status { display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(255,197,112,.45); border-radius: 999px; padding: 7px 12px; color: #ffd18b; background: rgba(255,197,112,.08); font-size: .76rem; font-weight: 800; letter-spacing: .04em; }
+    .case-status i { width: 7px; height: 7px; border-radius: 50%; background: #e8a94e; display: inline-block; }
+    .case-section { padding: 76px 0; }
+    .case-section-light { background: #f1f5f9; color: #122033; }
+    .case-section-dark { background: #111f32; color: var(--ink); }
+    .case-heading { max-width: 800px; margin-bottom: 32px; }
+    .case-heading .eyebrow { color: #168da0; }
+    .case-section-dark .case-heading .eyebrow { color: var(--cyan); }
+    .case-heading h2 { margin: 0; font-size: clamp(1.8rem, 3.5vw, 2.75rem); line-height: 1.12; letter-spacing: -.04em; }
+    .case-heading p { color: #607286; margin: 14px 0 0; }
+    .case-section-dark .case-heading p { color: var(--muted); }
+    .metric-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 14px; }
+    .metric-card { padding: 22px; border: 1px solid #d9e2eb; border-radius: 14px; background: white; }
+    .metric-value { display: block; color: #087f91; font-size: clamp(1.8rem,3.5vw,2.6rem); line-height: 1; font-weight: 850; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+    .metric-label { display: block; margin-top: 11px; color: #20364d; font-size: .84rem; font-weight: 800; }
+    .metric-note { display: block; margin-top: 5px; color: #6a7b8e; font-size: .73rem; }
+    .case-callout { margin-top: 18px; padding: 16px 18px; border-left: 3px solid #d59b3b; background: #fff8e9; color: #715522; font-size: .86rem; }
+    .flow-grid { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 12px; }
+    .flow-step { min-height: 150px; padding: 18px; border: 1px solid var(--line); border-radius: 13px; background: rgba(255,255,255,.035); }
+    .flow-step b { display: block; color: var(--cyan); font-size: .68rem; letter-spacing: .13em; }
+    .flow-step h3 { margin: 12px 0 7px; font-size: .95rem; }
+    .flow-step p { margin: 0; color: var(--muted); font-size: .78rem; }
+    .evidence-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+    .evidence-card { padding: 23px; border: 1px solid #d9e2eb; border-radius: 13px; background: white; }
+    .evidence-card h3 { margin: 0 0 8px; color: #172b42; font-size: 1rem; }
+    .evidence-card p { margin: 0; color: #586c82; font-size: .85rem; }
+    .evidence-card .evidence-state { display: inline-block; margin-top: 14px; color: #087f91; font-size: .69rem; font-weight: 850; letter-spacing: .1em; text-transform: uppercase; }
+    .review-table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+    .review-table { width: 100%; border-collapse: collapse; min-width: 650px; color: var(--ink); background: rgba(255,255,255,.025); font-size: .84rem; }
+    .review-table th, .review-table td { padding: 14px 16px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    .review-table th { color: var(--cyan); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; }
+    .review-table tr:last-child td { border-bottom: 0; }
+    .review-table td:last-child { color: #ffd18b; font-weight: 750; }
+    .tech-list { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; }
+    .tech-list li { padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px; color: #d7e4f1; background: rgba(255,255,255,.035); font-size: .8rem; }
+    .boundary-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
+    .boundary-card { padding: 22px; border: 1px solid var(--line); border-radius: 13px; background: rgba(255,255,255,.025); }
+    .boundary-card h3 { margin: 0 0 9px; font-size: .98rem; }
+    .boundary-card p { margin: 0; color: var(--muted); font-size: .84rem; }
+    .source-box { margin-top: 24px; padding: 18px; border: 1px solid var(--line); border-radius: 12px; color: #bdcce0; background: rgba(255,255,255,.025); font-size: .8rem; overflow-wrap: anywhere; }
+    .source-box code { color: #d5e7fa; font-size: .77rem; }
+    .case-back { display: inline-flex; margin-top: 28px; color: var(--cyan); font-weight: 800; font-size: .86rem; }
+    .case-footer-note { color: #8fa3b8; font-size: .72rem; }
+    @media (max-width: 850px) {
+      .metric-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .flow-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .flow-step:last-child { grid-column: span 2; }
+    }
+    @media (max-width: 640px) {
+      .case-hero { padding: 64px 0 58px; }
+      .case-section { padding: 60px 0; }
+      .evidence-grid, .boundary-grid { grid-template-columns: 1fr; }
+      .flow-grid { grid-template-columns: 1fr; }
+      .flow-step:last-child { grid-column: auto; }
+      .metric-grid { gap: 9px; }
+      .metric-card { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../index.html" aria-label="Return to portfolio">
+        <span class="brand-mark" aria-hidden="true">AÇ</span>
+        <span class="brand-name">Ayşe Çiğdem Şehitoğlu</span>
+      </a>
+      <nav class="primary-nav" aria-label="Case study navigation">
+        <a href="../../index.html#work">Selected work</a>
+        <a href="https://github.com/cigdemsehitoglu" target="_blank" rel="noopener noreferrer">GitHub profile</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero case-hero">
+      <div class="container">
+        <p class="eyebrow">PUBLIC CASE STUDY / PHARMACEUTICAL DATA ENGINEERING</p>
+        <span class="case-status"><i aria-hidden="true"></i> IN PROGRESS — REVIEW REQUIRED · RELEASE HOLD</span>
+        <h1 style="margin-top:22px">PharmaPulse: a bounded <span>FDA Drugs@FDA data engineering pilot.</span></h1>
+        <p class="case-lede">A source-to-Silver-candidate pilot focused on relational ingestion, row-count reconciliation, data-quality controls, and explicit human-review gates. The engineering repository and working data remain private; this page shares a sanitized account of the work and its limitations.</p>
+        <div class="case-meta">
+          <span>Evidence snapshot: 30 Dec 2026</span>
+          <span>Source release: 22 Dec 2026</span>
+          <span>12 relational tables</span>
+          <span>Python · Parquet · Soda Core</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section case-section-light">
+      <div class="container">
+        <div class="case-heading">
+          <p class="eyebrow">PILOT AT A GLANCE</p>
+          <h2>Measured processing results — not a production-readiness claim.</h2>
+          <p>The values below describe one recorded FDA relational archive run. They should not be interpreted as ongoing service throughput, a production SLA, or final business acceptance.</p>
+        </div>
+        <div class="metric-grid">
+          <article class="metric-card"><span class="metric-value">12</span><span class="metric-label">Relational source tables</span><span class="metric-note">In the selected FDA archive</span></article>
+          <article class="metric-card"><span class="metric-value">973,782</span><span class="metric-label">Source rows processed</span><span class="metric-note">Recorded parser run</span></article>
+          <article class="metric-card"><span class="metric-value">973,782</span><span class="metric-label">Rows accepted by parser</span><span class="metric-note">Reconciliation reported true</span></article>
+          <article class="metric-card"><span class="metric-value">0</span><span class="metric-label">Rows quarantined</span><span class="metric-note">No real-source quarantine cases in this run</span></article>
+        </div>
+        <div class="case-callout"><strong>Important interpretation:</strong> one structurally irregular ApplicationDocs record was repaired by the parser and is still awaiting qualified human review. The zero-quarantine result does not prove production quarantine handling.</div>
+      </div>
+    </section>
+
+    <section class="case-section case-section-dark">
+      <div class="container">
+        <div class="case-heading">
+          <p class="eyebrow">DATA FLOW / PILOT ARCHITECTURE</p>
+          <h2>Preserve source evidence, validate transformations, hold promotion for review.</h2>
+          <p>The pilot produced a reconciled Silver candidate. It did not produce approved Gold facts or business marts.</p>
+        </div>
+        <div class="flow-grid" aria-label="Pilot data flow">
+          <article class="flow-step"><b>01 / SOURCE</b><h3>FDA relational archive</h3><p>Official 12-table tab-delimited package; archive identity and checksum recorded.</p></article>
+          <article class="flow-step"><b>02 / INVENTORY</b><h3>Inspect and fingerprint</h3><p>Archive members, source provenance, table structure, and processing run metadata.</p></article>
+          <article class="flow-step"><b>03 / PARSE</b><h3>CSV to Parquet</h3><p>Typed table parsing, accepted-row accounting, and an explicitly recorded repair candidate.</p></article>
+          <article class="flow-step"><b>04 / VALIDATE</b><h3>Quality and reconciliation</h3><p>Row-count reconciliation, table profiling, generated contracts, and synthetic controls.</p></article>
+          <article class="flow-step"><b>05 / PROMOTION GATE</b><h3>Silver candidate held</h3><p>Human repair review, PK/FK dispositions, replay evidence, and final acceptance remain required.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section case-section-light">
+      <div class="container">
+        <div class="case-heading">
+          <p class="eyebrow">ENGINEERING &amp; QUALITY EVIDENCE</p>
+          <h2>What the recorded pilot reports.</h2>
+          <p>Each result has a defined scope. Automated checks and technical profiling do not replace data-owner or business approval.</p>
+        </div>
+        <div class="evidence-grid">
+          <article class="evidence-card"><h3>Source inventory and parsing</h3><p>All 12 archive tables were inventoried and parsed in the recorded run. The report records 973,782 source rows, 973,782 accepted rows, zero quarantined rows, and successful row-count reconciliation.</p><span class="evidence-state">Executed — scoped to this archive</span></article>
+          <article class="evidence-card"><h3>EDA and schema profiling</h3><p>The closeout summary records profiling for 12 tables and zero schema failures. Detailed artifact-to-acceptance linkage and semantic review remain open.</p><span class="evidence-state">Summary reported — review open</span></article>
+          <article class="evidence-card"><h3>Data-quality contracts</h3><p>Twelve generated Soda Core v4 contracts passed their API verification. This result applies only to those generated contracts and does not constitute overall pilot acceptance.</p><span class="evidence-state">12 / 12 API checks — scoped</span></article>
+          <article class="evidence-card"><h3>Synthetic quality controls</h3><p>The closeout report records 8 of 8 synthetic checks passed. Synthetic fixtures are useful for testing rules, but they do not demonstrate real FDA-source error quarantine.</p><span class="evidence-state">8 / 8 synthetic checks</span></article>
+          <article class="evidence-card"><h3>Artifact integrity</h3><p>The final report records 18 of 18 reported artifact hashes and sizes matching their manifest. This verifies the reported artifact set, not every project deliverable.</p><span class="evidence-state">18 / 18 reported artifacts</span></article>
+          <article class="evidence-card"><h3>Performance measurements</h3><p>Measurements were recorded across the 12 FDA Parquet tables. No throughput or latency figure is published here because the acceptance review has not closed the benchmark interpretation.</p><span class="evidence-state">Measured — interpretation open</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section case-section-dark">
+      <div class="container">
+        <div class="case-heading">
+          <p class="eyebrow">OPEN REVIEW GATES</p>
+          <h2>Technical results are not owner sign-off.</h2>
+          <p>These are material blockers, not cosmetic documentation tasks. No candidate key, relationship, or source repair is presented as approved.</p>
+        </div>
+        <div class="review-table-wrap">
+          <table class="review-table">
+            <thead><tr><th>Area</th><th>Evidence available</th><th>Current decision</th></tr></thead>
+            <tbody>
+              <tr><td>ApplicationDocs repair</td><td>One empty-field structural anomaly was recorded; source values were preserved.</td><td>Human review pending</td></tr>
+              <tr><td>Primary-key candidates</td><td>16 candidates evaluated; five are reported as requiring further review.</td><td>Owner disposition pending</td></tr>
+              <tr><td>Foreign-key relationships</td><td>13 relationships evaluated. Summary documents conflict on whether 10 or 11 remain under review.</td><td>Count reconciliation pending</td></tr>
+              <tr><td>Real-source quarantine</td><td>The recorded FDA parser run quarantined zero rows; synthetic fixtures cover injected errors.</td><td>Production behavior unproven</td></tr>
+              <tr><td>Real ETL replay</td><td>Deterministic synthetic replay is not a replay of the actual FDA input pipeline.</td><td>Controlled replay not evidenced</td></tr>
+              <tr><td>Gold promotion and release</td><td>No approved Gold marts or final Phase 1 acceptance decision.</td><td>Release HOLD</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section case-section-light">
+      <div class="container">
+        <div class="case-heading">
+          <p class="eyebrow">TECHNOLOGY</p>
+          <h2>Tools used in the pilot and engineering foundation.</h2>
+          <p>Listed technologies reflect the repository implementation and pilot evidence; they are not a claim that every service is deployed or production-operated.</p>
+        </div>
+        <ul class="tech-list">
+          <li>Python</li><li>Typer</li><li>Pydantic</li><li>Parquet</li><li>PyArrow</li><li>Polars</li><li>DuckDB</li><li>Soda Core v4</li><li>Pandera</li><li>pytest</li><li>Ruff</li><li>mypy</li><li>uv</li><li>PowerShell</li><li>GitHub Actions</li>
+        </ul>
+        <div class="source-box">
+          <strong>Source and reproducibility reference</strong><br>
+          Source: <a href="https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files" target="_blank" rel="noopener noreferrer">FDA Drugs@FDA Data Files</a> · selected archive: <code>datdaf20261222.zip</code> · recorded parser run: <code>20261228T071803456Z</code>.<br>
+          Archive SHA-256: <code>f96ca64661edb19972a4f521977d36abd20a652e1169dbcc45ee37b4019c1b53</code>.<br>
+          The FDA's published ApplicationDocs definition contains eight fields; the repair candidate remains under human review against the official release definition.
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section case-section-dark">
+      <div class="container">
+        <div class="case-heading">
+          <p class="eyebrow">SCOPE &amp; LIMITATIONS</p>
+          <h2>What is complete, what is not, and what is intentionally withheld.</h2>
+          <p>This case study is deliberately narrower than the long-term PharmaPulse product vision.</p>
+        </div>
+        <div class="boundary-grid">
+          <article class="boundary-card"><h3>Implemented and evidenced</h3><p>A bounded FDA archive inventory and parser run; a reconciled Silver candidate; recorded quality-contract checks, EDA summaries, synthetic checks, and artifact-integrity results.</p></article>
+          <article class="boundary-card"><h3>Pending before acceptance</h3><p>Qualified human repair review, row-level PK/FK decisions and count reconciliation, detailed evidence mapping, source-governance approval, controlled real-source replay, and final owner acceptance.</p></article>
+          <article class="boundary-card"><h3>Not delivered in this pilot</h3><p>Approved Gold marts, a production ingestion service, a complete production Bronze/Silver/Gold platform, real-source quarantine proof, production replay/idempotency proof, forecasting, BOM/material planning, supplier-risk engines, or SAP/ERP integration.</p></article>
+          <article class="boundary-card"><h3>Not claimed</h3><p>No GxP, 21 CFR Part 11, GDPR, KVKK, HIPAA, or other regulatory certification or validated-compliance status is claimed. No company, patient, clinical, or confidential supplier data is included here.</p></article>
+        </div>
+        <div class="source-box">
+          <strong>Privacy boundary</strong><br>
+          This public page contains no private source code, raw/bulk FDA files, Bronze or Silver datasets, local databases, credentials, internal logs, or row-level source values. The implementation repository remains private.
+        </div>
+        <a class="case-back" href="../../index.html#work">← Back to selected projects</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="footer-brand" href="../../index.html">AÇS<span>.</span></a>
+      <p>Ayşe Çiğdem Şehitoğlu · PharmaPulse public case study</p>
+      <a href="#main" class="back-top">Back to top ↑</a>
+    </div>
+  </footer>
+</body>
+</html>
