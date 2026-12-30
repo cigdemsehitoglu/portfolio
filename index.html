@@ -1,135 +1,186 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Portfolio | Web Developer</title>
-  <meta name="description" content="Personal portfolio website showcasing projects, skills and contact information.">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a2b">
+  <meta name="description" content="Ayşe Çiğdem Şehitoğlu — Data Engineer focused on reliable data pipelines, analytics engineering, data quality, and cloud data platforms.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ayşe Çiğdem Şehitoğlu | Data Engineer">
+  <meta property="og:description" content="Selected data engineering, analytics engineering, and data platform projects.">
+  <title>Ayşe Çiğdem Şehitoğlu | Data Engineer</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-  <!-- Header / Navigation -->
-  <header class="header">
-    <div class="container">
-      <a href="#home" class="logo" aria-label="Go to homepage">MyPortfolio</a>
-      <nav class="nav" aria-label="Main navigation">
-        <ul class="nav-list">
-          <li><a href="#home">Home</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-        <button class="menu-toggle" aria-label="Toggle mobile menu" aria-expanded="false">
-          <span></span><span></span><span></span>
-        </button>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#home" aria-label="Ayşe Çiğdem Şehitoğlu home">
+        <span class="brand-mark" aria-hidden="true">AÇ</span>
+        <span class="brand-name">Ayşe Çiğdem Şehitoğlu</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+        <span class="menu-toggle-lines" aria-hidden="true"><i></i><i></i></span>
+        <span class="sr-only">Toggle navigation</span>
+      </button>
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+        <a href="#work">Selected work</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#approach">Approach</a>
+        <a class="nav-contact" href="#contact">Contact</a>
       </nav>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section id="home" class="hero">
-    <div class="container hero-content">
-      <img src="https://via.placeholder.com/180" alt="Portrait photo of the portfolio owner" class="hero-img" width="180" height="180">
-      <h1>Hello, I'm <span class="highlight">Alex Developer</span></h1>
-      <p class="hero-subtitle">Front-end Developer &amp; UI Enthusiast</p>
-      <p class="hero-text">I create clean, responsive and accessible websites using HTML, CSS and JavaScript.</p>
-      <a href="#projects" class="btn">View My Work</a>
-    </div>
-  </section>
-
-  <!-- About Section -->
-  <section id="about" class="about">
-    <div class="container">
-      <h2>About Me</h2>
-      <div class="about-grid">
-        <div class="about-text">
-          <p>I am a passionate web developer who loves turning ideas into beautiful and functional digital experiences. I focus on writing clean code, creating responsive layouts and ensuring accessibility for all users.</p>
-          <p>When I'm not coding, I enjoy learning new technologies, reading tech blogs and contributing to open-source projects.</p>
+  <main id="main">
+    <section class="hero section-shell" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> DATA ENGINEERING · ANALYTICS ENGINEERING</p>
+          <h1>Turning complex data into <span>reliable systems</span> and useful insight.</h1>
+          <p class="hero-lede">I build reproducible data workflows, validated analytical models, and decision-support products — with a focus on data quality, traceability, and practical engineering.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#work">Explore selected work <span aria-hidden="true">↗</span></a>
+            <a class="button button-secondary" href="https://github.com/cigdemsehitoglu">GitHub profile <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="hero-meta" aria-label="Professional focus">
+            <span>Python &amp; SQL</span><span>Cloud data platforms</span><span>Data quality</span>
+          </div>
         </div>
-        <div class="about-img-wrapper">
-          <img src="https://via.placeholder.com/320x240" alt="Workspace with laptop and code on screen" class="about-img" width="320" height="240">
+        <aside class="hero-panel" aria-label="Engineering principles">
+          <div class="panel-topline"><span>WORKING PRINCIPLES</span><span class="panel-index">01 / 04</span></div>
+          <div class="principle"><span class="principle-number">01</span><div><h2>Evidence first</h2><p>Technical claims stay tied to implementation and validation evidence.</p></div></div>
+          <div class="principle"><span class="principle-number">02</span><div><h2>Reproducible by design</h2><p>Documented workflows, versioned code, and repeatable outputs.</p></div></div>
+          <div class="principle"><span class="principle-number">03</span><div><h2>Quality at every layer</h2><p>Contracts, reconciliation, testing, and transparent limitations.</p></div></div>
+          <div class="principle"><span class="principle-number">04</span><div><h2>Business-aware delivery</h2><p>Engineering outputs shaped for clear analysis and decisions.</p></div></div>
+          <div class="panel-footer"><span>BASED ON SELECTED PUBLIC PROJECTS</span><span class="panel-line" aria-hidden="true"></span></div>
+        </aside>
+      </div>
+      <div class="hero-orb hero-orb-one" aria-hidden="true"></div>
+      <div class="hero-orb hero-orb-two" aria-hidden="true"></div>
+    </section>
+
+    <section class="intro-strip" aria-label="Professional summary">
+      <div class="container intro-strip-inner">
+        <p>Building across the data lifecycle</p>
+        <div class="lifecycle" aria-label="Ingestion, transformation, quality, analytics, delivery">
+          <span>Ingestion</span><b aria-hidden="true">→</b><span>Transformation</span><b aria-hidden="true">→</b><span>Quality</span><b aria-hidden="true">→</b><span>Analytics</span><b aria-hidden="true">→</b><span>Delivery</span>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Projects Section -->
-  <section id="projects" class="projects">
-    <div class="container">
-      <h2>My Projects</h2>
-      <div class="projects-grid">
-        <article class="project-card">
-          <img src="https://via.placeholder.com/400x220" alt="Screenshot of a library management system web app" width="400" height="220">
-          <h3>Library Management System</h3>
-          <p>A full-featured library app with search, borrowing limits and checkout tracking built with vanilla JavaScript.</p>
-          <a href="#" class="btn btn-small" aria-label="View Library Management System project">View Project</a>
-        </article>
-        <article class="project-card">
-          <img src="https://via.placeholder.com/400x220" alt="Screenshot of a responsive personal blog website" width="400" height="220">
-          <h3>Personal Blog</h3>
-          <p>A clean, responsive blog layout with dark mode toggle and filtering features.</p>
-          <a href="#" class="btn btn-small" aria-label="View Personal Blog project">View Project</a>
-        </article>
-        <article class="project-card">
-          <img src="https://via.placeholder.com/400x220" alt="Screenshot of a task tracker application interface" width="400" height="220">
-          <h3>Task Tracker</h3>
-          <p>Interactive to-do application with local storage, drag-and-drop and progress tracking.</p>
-          <a href="#" class="btn btn-small" aria-label="View Task Tracker project">View Project</a>
-        </article>
+    <section class="section section-work" id="work">
+      <div class="container">
+        <div class="section-heading">
+          <div><p class="eyebrow">PORTFOLIO / SELECTED PROJECTS</p><h2>Work that demonstrates<br><span>the full data lifecycle.</span></h2></div>
+          <p class="section-description">A curated selection of data platforms and analytical projects. Each card links to its repository for implementation details, documentation, and scope limitations.</p>
+        </div>
+
+        <div class="project-grid">
+          <article class="project-card project-featured">
+            <div class="project-visual visual-city" aria-hidden="true"><span class="visual-kicker">01 / URBAN DATA PLATFORM</span><div class="city-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="visual-label">NYC · MOBILITY · SERVICES</span></div>
+            <div class="project-content">
+              <div class="project-type">END-TO-END DATA ENGINEERING</div>
+              <h3>NYC Urban Mobility &amp; City Services Intelligence</h3>
+              <p>Integrates taxi trips, 311 service requests, weather, and geographic reference data into validated analytical products, cloud warehouse models, and interactive reporting.</p>
+              <ul class="tag-list"><li>Python</li><li>Apache Spark</li><li>DuckDB</li><li>dbt</li><li>Snowflake</li><li>BigQuery</li></ul>
+              <a class="project-link" href="https://github.com/cigdemsehitoglu/NYC-Urban-Mobility-and-City-Services-Intelligence" target="_blank" rel="noopener noreferrer">Explore repository <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-visual visual-regulatory" aria-hidden="true"><span class="visual-kicker">02 / REGULATORY DATA</span><div class="regulatory-stamp">FDA<span>DATA</span></div><span class="visual-label">DRUGS@FDA × ORANGE BOOK</span></div>
+            <div class="project-content">
+              <div class="project-type">DATA INTEGRATION &amp; QUALITY</div>
+              <h3>FDA Pharmaceutical Approval Intelligence</h3>
+              <p>Builds a product-level dataset from Drugs@FDA and Orange Book sources, with standardized identifiers, validated joins, and regulatory analytics.</p>
+              <ul class="tag-list"><li>Python</li><li>Pandas</li><li>SQL</li><li>FDA open data</li><li>Streamlit</li></ul>
+              <a class="project-link" href="https://github.com/cigdemsehitoglu/FDA-Pharmaceutical-Approval-Intelligence" target="_blank" rel="noopener noreferrer">Explore repository <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-visual visual-pharma" aria-hidden="true"><span class="visual-kicker">03 / PHARMACEUTICAL PLATFORM</span><div class="pharma-nodes"><i></i><i></i><i></i><i></i><i></i><b></b></div><span class="visual-label">POSTGRESQL · QUALITY · ORCHESTRATION</span></div>
+            <div class="project-content">
+              <div class="project-type">DATA PLATFORM &amp; ANALYTICS ENGINEERING</div>
+              <h3>PharmacyOS</h3>
+              <p>A pharmaceutical data engineering platform combining public-source integration, PostgreSQL modeling, data-quality checks, dbt transformations, workflow orchestration, and BI.</p>
+              <ul class="tag-list"><li>PostgreSQL</li><li>dbt</li><li>Airflow</li><li>Soda</li><li>Great Expectations</li></ul>
+              <a class="project-link" href="https://github.com/cigdemsehitoglu/PharmacyOS" target="_blank" rel="noopener noreferrer">Explore repository <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-visual visual-shortage" aria-hidden="true"><span class="visual-kicker">04 / PUBLIC HEALTH DATA</span><div class="shortage-chart"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="visual-label">FDA DRUG SHORTAGE RECORDS</span></div>
+            <div class="project-content">
+              <div class="project-type">EXPLORATORY DATA ANALYSIS</div>
+              <h3>FDA Drug Shortage Intelligence</h3>
+              <p>Explores FDA shortage records through data collection, Python-based cleaning, SQLite modeling, SQL analysis, and reporting of observed patterns.</p>
+              <ul class="tag-list"><li>Python</li><li>SQL</li><li>SQLite</li><li>Pandas</li></ul>
+              <a class="project-link" href="https://github.com/cigdemsehitoglu/FDA-Drug-Shortage-Intelligence" target="_blank" rel="noopener noreferrer">Explore repository <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-visual visual-core" aria-hidden="true"><span class="visual-kicker">05 / REUSABLE DATA FOUNDATION</span><div class="core-rings"><i></i><i></i><i></i><b>DF</b></div><span class="visual-label">CONNECTORS · CONTRACTS · PIPELINES</span></div>
+            <div class="project-content">
+              <div class="project-type">REUSABLE DATA ENGINEERING FOUNDATION</div>
+              <h3>DataFlow Core</h3>
+              <p>An evolving connector-based foundation for local-file and SQLite pipelines, schema contracts, validation, quarantine, reconciliation, and reproducible publishing.</p>
+              <ul class="tag-list"><li>Python</li><li>SQLite</li><li>PyArrow</li><li>Parquet</li><li>Pytest</li></ul>
+              <p class="scope-note">Project status: Alpha. The repository documents implemented boundaries and planned extensions; it is not presented as a production platform.</p>
+              <a class="project-link" href="https://github.com/cigdemsehitoglu/dataflow-core" target="_blank" rel="noopener noreferrer">Explore repository <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Skills Section -->
-  <section id="skills" class="skills">
-    <div class="container">
-      <h2>Skills</h2>
-      <ul class="skills-list">
-        <li class="skill-item">HTML5</li>
-        <li class="skill-item">CSS3</li>
-        <li class="skill-item">JavaScript</li>
-        <li class="skill-item">Responsive Design</li>
-        <li class="skill-item">Accessibility</li>
-        <li class="skill-item">Git &amp; GitHub</li>
-        <li class="skill-item">UI / UX Basics</li>
-        <li class="skill-item">Problem Solving</li>
-      </ul>
-    </div>
-  </section>
+    <section class="section section-capabilities" id="capabilities">
+      <div class="container">
+        <div class="section-heading section-heading-light">
+          <div><p class="eyebrow">CAPABILITIES / TOOLKIT</p><h2>Practical skills across<br><span>the data ecosystem.</span></h2></div>
+          <p class="section-description">Technologies are listed because they appear in the selected project implementations and documentation — not as a claim of equal depth in every tool.</p>
+        </div>
+        <div class="capability-grid">
+          <article class="capability-item"><span class="capability-index">01</span><h3>Languages &amp; analysis</h3><p>Python · SQL · R · Pandas · Jupyter</p></article>
+          <article class="capability-item"><span class="capability-index">02</span><h3>Data platforms</h3><p>PostgreSQL · SQLite · DuckDB · Snowflake · BigQuery</p></article>
+          <article class="capability-item"><span class="capability-index">03</span><h3>Transformation &amp; scale</h3><p>dbt · Apache Spark · Parquet · Data modeling</p></article>
+          <article class="capability-item"><span class="capability-index">04</span><h3>Quality &amp; orchestration</h3><p>Great Expectations · Soda · Deequ · Apache Airflow · pytest</p></article>
+          <article class="capability-item"><span class="capability-index">05</span><h3>Delivery &amp; reporting</h3><p>Streamlit · Business intelligence · Reproducible reporting</p></article>
+          <article class="capability-item"><span class="capability-index">06</span><h3>Engineering workflow</h3><p>Git · GitHub · GitHub Actions · CI validation</p></article>
+        </div>
+      </div>
+    </section>
 
-  <!-- Contact Section -->
-  <section id="contact" class="contact">
-    <div class="container">
-      <h2>Contact Me</h2>
-      <p>Have a question or want to work together? Send me a message!</p>
-      <form id="contact-form" class="contact-form" novalidate>
-        <div class="form-group">
-          <label for="name">Name</label>
-          <input type="text" id="name" name="name" required placeholder="Your name" aria-required="true">
+    <section class="section section-approach" id="approach">
+      <div class="container approach-grid">
+        <div><p class="eyebrow">HOW I WORK</p><h2>Engineering with<br><span>clarity and accountability.</span></h2></div>
+        <div class="approach-copy">
+          <p>My projects emphasize transparent data lineage, explicit validation scope, reproducibility, and honest reporting of limitations. A configured service is not described as deployed unless deployment evidence exists; a passing test is tied to the checks that actually ran.</p>
+          <p>I am particularly interested in data engineering roles that value end-to-end ownership — from source acquisition and transformation to warehouse modeling, quality controls, orchestration, and analytics delivery.</p>
         </div>
-        <div class="form-group">
-          <label for="email">Email</label>
-          <input type="email" id="email" name="email" required placeholder="your.email@example.com" aria-required="true">
-        </div>
-        <div class="form-group">
-          <label for="message">Message</label>
-          <textarea id="message" name="message" rows="5" required placeholder="Write your message here..." aria-required="true"></textarea>
-        </div>
-        <button type="submit" class="btn">Send Message</button>
-      </form>
-      <p id="form-feedback" class="form-feedback" role="status" aria-live="polite"></p>
-    </div>
-  </section>
+      </div>
+    </section>
 
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="container">
-      <p>&copy; 2026 Alex Developer. All rights reserved.</p>
-      <p>Built with HTML, CSS &amp; JavaScript</p>
+    <!-- Add Education and Certifications here only after the exact institution, qualification, issuer, and dates are verified. -->
+
+    <section class="section section-contact" id="contact">
+      <div class="container contact-inner">
+        <div><p class="eyebrow">CONTACT / COLLABORATION</p><h2>Let's build something<br><span>reliable with data.</span></h2></div>
+        <div class="contact-action"><p>For project discussions and professional connections, visit my GitHub profile and explore the repositories.</p><a class="button button-primary" href="https://github.com/cigdemsehitoglu" target="_blank" rel="noopener noreferrer">Connect on GitHub <span aria-hidden="true">↗</span></a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="footer-brand" href="#home">AÇS<span>.</span></a>
+      <p>Ayşe Çiğdem Şehitoğlu · Data Engineering &amp; Analytics</p>
+      <a href="#home" class="back-top">Back to top ↑</a>
     </div>
   </footer>
-
-  <script src="script.js"></script>
 </body>
 </html>
