@@ -12,6 +12,12 @@ A responsive portfolio showcasing selected work in data engineering, analytics e
 - [FDA Drug Shortage Intelligence](https://github.com/cigdemsehitoglu/FDA-Drug-Shortage-Intelligence)
 - [DataFlow Core](https://github.com/cigdemsehitoglu/dataflow-core)
 
+## Public case study
+
+- [PharmaPulse — FDA Drugs@FDA Data Engineering Pilot](https://cigdemsehitoglu.github.io/portfolio/case-studies/pharmapulse/)
+
+The PharmaPulse implementation repository remains private. The public case study presents only a sanitized summary of the recorded FDA pilot, its scoped metrics, review gates, and limitations. It does not publish private source code, raw/bulk datasets, internal logs, credentials, or confidential information. Phase 1B remains **IN_PROGRESS — REVIEW_REQUIRED**, with a release decision of **HOLD** as of 30 December 2026.
+
 Project descriptions are intentionally limited to what is documented in the corresponding repositories. DataFlow Core is labelled **Alpha**. PharmacyOS uses synthetic operational demonstration data; its repository documents the relevant scope and limitations.
 
 ## Website implementation
