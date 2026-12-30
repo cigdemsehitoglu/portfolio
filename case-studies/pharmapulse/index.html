@@ -170,7 +170,7 @@
           <table class="review-table">
             <thead><tr><th>Area</th><th>Evidence available</th><th>Current decision</th></tr></thead>
             <tbody>
-              <tr><td>ApplicationDocs repair</td><td>One empty field at position 8 was removed from the nine-field record. Physical line 78,667 / logical record 78,666; 81,916 source and Silver rows with zero multiset differences.</td><td>Technical PASS; owner pending</td></tr>
+              <tr><td>ApplicationDocs repair</td><td>One declared repair removed an empty field from a nine-field record to match the FDA eight-field definition. The 81,916-row table has exact source-to-Silver multiset parity after repair.</td><td>Technical PASS; owner pending</td></tr>
               <tr><td>Primary-key candidates</td><td>16 candidates tested; 13 are technically unique without nulls and three fail. Minimal-key follow-ups remain for SubmissionPropertyType and TE; some alternatives are wider than necessary.</td><td>All owner decisions pending</td></tr>
               <tr><td>Foreign-key relationships</td><td>13 candidates: three technically clean, nine have orphan rows, and FK09 has 307 blank values against an FDA NOT NULL definition. All owner decisions remain pending.</td><td>Do not enforce pending review</td></tr>
               <tr><td>Source headers</td><td>Two reordered headers have field-set and source-to-Silver row-parity evidence; source header decisions remain pending. Archive table alias also needs explicit documentation against the FDA ERD label.</td><td>Owner review pending</td></tr>
