@@ -16,7 +16,7 @@ A responsive portfolio showcasing selected work in data engineering, analytics e
 
 - [PharmaPulse — FDA Drugs@FDA Data Engineering Pilot](https://cigdemsehitoglu.github.io/portfolio/case-studies/pharmapulse/)
 
-The PharmaPulse implementation repository remains private. The public case study presents only a sanitized summary of the recorded FDA pilot, its scoped metrics, review gates, and limitations. It does not publish private source code, raw/bulk datasets, internal logs, credentials, or confidential information. Phase 1B remains **IN_PROGRESS — REVIEW_REQUIRED**, with a release decision of **HOLD** as of 30 December 2026.
+The PharmaPulse implementation repository remains private. The public case study presents a sanitized summary of the selected 22 December 2026 FDA archive snapshot: 12 relational tables, a 973,780-row Silver candidate, and a 973,780-row typed Gold candidate with zero reported schema mismatches and type-cast failures. It also discloses the unresolved two-row difference from an earlier parser run, pending owner decisions for the ApplicationDocs repair and PK/FK candidates, and the absence of controlled real-source replay evidence. The Gold output is a candidate, not a final release; Phase 1 remains **IN_PROGRESS — REVIEW_REQUIRED / BLOCKED_REVIEW_REQUIRED**. No private source code, raw/bulk datasets, internal logs, credentials, or confidential information are published.
 
 Project descriptions are intentionally limited to what is documented in the corresponding repositories. DataFlow Core is labelled **Alpha**. PharmacyOS uses synthetic operational demonstration data; its repository documents the relevant scope and limitations.
 
